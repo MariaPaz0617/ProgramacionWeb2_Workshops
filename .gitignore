@@ -1,2 +1,5 @@
 Workshop2/.env 
 Workshop2/node_modules
+Workshop3/server/.env 
+Workshop3/server/node_modules
+Workshop3/server/package-lock.json

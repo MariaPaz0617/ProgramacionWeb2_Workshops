@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List Professor</title>
+</head>
+<body>
+    <h2>Professor List</h2>
+
+    <ul id="professorList"></ul>
+
+    <script>
+        async function loadProfessors() {
+            const response = await fetch('http://localhost:3001/course');
+            const professors = await response.json();
+
+            const list = document.getElementById('professorList');
+            list.innerHTML = '';
+
+            professors.forEach(professor => {
+                const li = document.createElement('li');
+                li.textContent = `Nombre ${professor.name} - Primer apellido ${professor.firstname} - Segundo apellido ${professor.lastname} - Cedula ${professor.id_professor} - Edad ${professor.age} `;
+                list.appendChild(li);
+            });
+        }
+
+        loadProfessors();
+    </script>
+</body>
+</html>
+

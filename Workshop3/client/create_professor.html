@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Course</title>
+</head>
+<body>
+    <h2>Create Course</h2>
+
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>firstname:</label><br>
+    <input type="text" id="firstname"><br><br>
+
+    <label>Lastname:</label><br>
+    <input type="text" id="lastname"><br><br>
+
+    <label>ID_professor:</label><br>
+    <input type="number" id="id_professor"><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" id="age"><br><br>
+
+    <button onclick="createProfessor()">Create</button>
+
+    <p id="message"></p>
+
+    <script>
+        async function createProfessor() {
+            const name = document.getElementById('name').value;
+            const code = document.getElementById('code').value;
+            const description = document.getElementById('description').value;
+            const ID_professor = document.getElementById('ID_professor').value;
+            const age = document.getElementById('age').value;
+
+            const response = await fetch('http://localhost:3001/course', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, code, description, ID_professor})
+            });
+
+            if (response.ok) {
+                document.getElementById('message').innerText = 'A new professor was created correctly!';
+            } else {
+                document.getElementById('message').innerText = 'Error creating professor';
+            }
+        }
+    </script>
+</body>
+</html>
+
