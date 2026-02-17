@@ -3,12 +3,11 @@ const cors = require("cors");
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-const courseRoutes = require('./models/course');
-const professorRoutes = require('./models/professor');
+const courseRoutes = require('./course');
+const professorRoutes = require('./professor');
 
 mongoose.connect(process.env.DATABASE_URL);
 const database = mongoose.connection;
-
 
 database.on('error', (error) => {
     console.log(error)

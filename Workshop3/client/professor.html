@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Professor CRUD</title>
+</head>
+<body>
+
+<h2>Professor Form</h2>
+
+<input type="hidden" id="professorId">
+
+<label>Name:</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Firstname:</label><br>
+<input type="text" id="firstname"><br><br>
+
+<label>Lastname:</label><br>
+<input type="text" id="lastname"><br><br>
+
+<label>ID_professor:</label><br>
+<input type="number" id="id_professor"><br><br>
+
+<label>Age:</label><br>
+<input type="number" id="age"><br><br>
+
+<button onclick="createProfessor()">Create</button>
+<button onclick="updateProfessor()">Update</button>
+<button onclick="clearForm()">Clear</button>
+
+<p id="message"></p>
+
+<hr>
+
+<h3>Professor List</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>ID Professor</th>
+            <th>Age</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="professorTable"></tbody>
+</table>
+
+<script>
+
+const API_URL = "http://localhost:3001/professor";
+
+// Create
+async function createProfessor() {
+    const name = document.getElementById('name').value;
+    const firstname = document.getElementById('firstname').value;
+    const lastname = document.getElementById('lastname').value;
+    const id_professor = document.getElementById('id_professor').value;
+    const age = document.getElementById('age').value;
+
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            name, 
+            firstname, 
+            lastname, 
+            id_professor, 
+            age 
+        })
+    });
+
+    if (response.ok) {
+        document.getElementById('message').innerText = 'Professor created successfully!';
+        loadProfessors();
+        clearForm();
+    } else {
+        document.getElementById('message').innerText = 'Error creating professor';
+    }
+}
+
+// Read
+async function loadProfessors() {        
+    const response = await fetch(API_URL);
+    const professors = await response.json();
+
+    const table = document.getElementById("professorTable");
+    table.innerHTML = "";
+
+    professors.forEach(professor => {
+        const row = `
+            <tr>
+                <td>${professor.name}</td>
+                <td>${professor.firstname}</td>
+                <td>${professor.lastname}</td>
+                <td>${professor.id_professor}</td>
+                <td>${professor.age}</td>
+                <td>
+                    <button onclick="editProfessor('${professor._id}','${professor.name}','${professor.firstname}','${professor.lastname}','${professor.id_professor}','${professor.age}')">Edit</button>
+                    <button onclick="deleteProfessor('${professor._id}')">Delete</button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+// Edit
+function editProfessor(id, name, firstname, lastname, id_professor, age) {
+    document.getElementById("professorId").value = id;
+    document.getElementById("name").value = name;
+    document.getElementById("firstname").value = firstname;
+    document.getElementById("lastname").value = lastname;
+    document.getElementById("id_professor").value = id_professor;
+    document.getElementById("age").value = age;
+}
+
+// Update
+async function updateProfessor() {
+    const id = document.getElementById("professorId").value;
+    const name = document.getElementById("name").value;
+    const firstname = document.getElementById("firstname").value;
+    const lastname = document.getElementById("lastname").value;
+    const id_professor = document.getElementById("id_professor").value;
+    const age = document.getElementById("age").value;
+
+    await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+            name, 
+            firstname, 
+            lastname, 
+            id_professor, 
+            age 
+        })
+    });
+
+    loadProfessors();
+    clearForm();
+}
+
+// DELETE
+async function deleteProfessor(id) {
+    await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+    });
+    loadProfessors();
+}
+
+// CLEAR
+function clearForm() {
+    document.getElementById("professorId").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("firstname").value = "";
+    document.getElementById("lastname").value = "";
+    document.getElementById("id_professor").value = "";
+    document.getElementById("age").value = "";
+}
+
+loadProfessors();
+
+</script>
+
+</body>
+</html>

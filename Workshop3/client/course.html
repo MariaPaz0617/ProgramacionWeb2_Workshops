@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course</title>
+</head>
+<body>
+
+<h2>Course</h2>
+
+<input type="hidden" id="courseId">
+
+<label>Name:</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Code:</label><br>
+<input type="text" id="code"><br><br>
+
+<label>Description:</label><br>
+<input type="text" id="description"><br><br>
+
+<label>Professor:</label><br>
+<select id="id_professor"></select><br><br>
+
+<button onclick="createCourse()">Create</button>
+<button onclick="updateCourse()">Update</button>
+<button onclick="clearForm()">Clear</button>
+
+<p id="message"></p>
+
+<hr>
+
+<h3>Course List</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Professor</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="courseTable"></tbody>
+</table>
+
+<script>
+
+const API_URL = "http://localhost:3001/course";
+const PROFESSOR_URL = "http://localhost:3001/professor";
+
+
+async function loadProfessors() {
+    const response = await fetch(PROFESSOR_URL);
+    const professors = await response.json();
+
+    const select = document.getElementById("id_professor");
+    select.innerHTML = "";
+
+    professors.forEach(prof => {
+        const option = document.createElement("option");
+        option.value = prof._id;  
+        option.text = prof.name + " " + prof.lastname;
+        select.appendChild(option);
+    });
+}
+
+
+// Create
+async function createCourse() {
+    const name = document.getElementById('name').value;
+    const code = document.getElementById('code').value;
+    const description = document.getElementById('description').value;
+    const id_professor = document.getElementById('id_professor').value;
+
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, code, description, id_professor })
+    });
+
+    if (response.ok) {
+        document.getElementById('message').innerText = 'Course created successfully!';
+        loadCourses();
+        clearForm();
+    } else {
+        const error = await response.json();
+        document.getElementById('message').innerText = error.message;
+    }
+}
+
+
+// Read
+async function loadCourses() {
+    const response = await fetch(API_URL);
+    const courses = await response.json();
+
+    const table = document.getElementById("courseTable");
+    table.innerHTML = "";
+
+    courses.forEach(course => {
+
+        const professorName = course.id_professor?.name
+            ? course.id_professor.name + " " + course.id_professor.lastname
+            : "No Professor";
+
+        const row = `
+            <tr>
+                <td>${course.name}</td>
+                <td>${course.code}</td>
+                <td>${course.description}</td>
+                <td>${professorName}</td>
+                <td>
+                    <button onclick="editCourse('${course._id}','${course.name}','${course.code}','${course.description}','${course.id_professor?._id}')">Edit</button>
+                    <button onclick="deleteCourse('${course._id}')">Delete</button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+
+// Edit
+function editCourse(id, name, code, description, professorId) {
+    document.getElementById("courseId").value = id;
+    document.getElementById("name").value = name;
+    document.getElementById("code").value = code;
+    document.getElementById("description").value = description;
+    document.getElementById("id_professor").value = professorId;
+}
+
+
+// Update
+async function updateCourse() {
+    const id = document.getElementById("courseId").value;
+    const name = document.getElementById("name").value;
+    const code = document.getElementById("code").value;
+    const description = document.getElementById("description").value;
+    const id_professor = document.getElementById("id_professor").value;
+
+    await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, code, description, id_professor })
+    });
+
+    loadCourses();
+    clearForm();
+}
+
+
+// Delete
+async function deleteCourse(id) {
+    await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+    });
+    loadCourses();
+}
+
+
+// Clear
+function clearForm() {
+    document.getElementById("courseId").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("code").value = "";
+    document.getElementById("description").value = "";
+}
+
+
+loadProfessors();
+loadCourses();
+
+</script>
+
+</body>
+</html>
