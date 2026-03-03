@@ -3,3 +3,7 @@ Workshop2/node_modules
 Workshop3/server/.env 
 Workshop3/server/node_modules
 Workshop3/server/package-lock.json
+Workshop4/server/.env 
+Workshop4/server/node_modules
+Workshop4/server/package-lock.json
+.env

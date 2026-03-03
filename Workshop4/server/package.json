@@ -1,0 +1,27 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MariaPaz0617/ProgramacionWeb2_Workshops.git"
+  },
+  "author": "Maria Paz Ugalde Araya",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MariaPaz0617/ProgramacionWeb2_Workshops/issues"
+  },
+  "homepage": "https://github.com/MariaPaz0617/ProgramacionWeb2_Workshops#readme",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.2.3",
+    "nodemon": "^3.1.14"
+  }
+}
